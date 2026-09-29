@@ -3,7 +3,7 @@
  * Plugin Name: Nera – Spending Limit
  * Plugin URI: https://github.com/Nera-Marketing/nera-spending-amount-limit-plugin
  * Description: Lets logged-in customers set a voluntary spending limit (daily/weekly/monthly/yearly/custom). Admins enable and configure the feature under Theme Settings → Nera Features. The limit is surfaced and enforced at checkout, with TeraWallet awareness.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: Nera
  * Text Domain: nera-spending-limit
  * Requires at least: 6.0
@@ -18,7 +18,7 @@ use YahnisElsts\PluginUpdateChecker\v5p5\Vcs\GitHubApi;
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'NERA_SL_VERSION', '1.0.6' );
+define( 'NERA_SL_VERSION', '1.0.7' );
 define( 'NERA_SL_PLUGIN_FILE', __FILE__ );
 define( 'NERA_SL_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'NERA_SL_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
@@ -114,6 +114,7 @@ require_once NERA_SL_PLUGIN_DIR . 'includes/class-user-limit.php';
 require_once NERA_SL_PLUGIN_DIR . 'includes/class-assets.php';
 require_once NERA_SL_PLUGIN_DIR . 'includes/class-account.php';
 require_once NERA_SL_PLUGIN_DIR . 'includes/class-checkout.php';
+require_once NERA_SL_PLUGIN_DIR . 'includes/class-cart.php';
 
 /**
  * Bootstrap plugin.
@@ -132,6 +133,7 @@ function nera_sl_init() {
 	Nera_SL_Assets::init();
 	Nera_SL_Account::init();
 	Nera_SL_Checkout::init();
+	Nera_SL_Cart::init();
 }
 add_action( 'plugins_loaded', 'nera_sl_init', 20 );
 

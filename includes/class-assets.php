@@ -15,6 +15,7 @@ class Nera_SL_Assets {
 	const STYLE_HANDLE    = 'nera-sl-styles';
 	const ACCOUNT_HANDLE  = 'nera-sl-account';
 	const CHECKOUT_HANDLE  = 'nera-sl-checkout';
+	const CART_HANDLE      = 'nera-sl-cart';
 
 	/**
 	 * Init.
@@ -34,7 +35,10 @@ class Nera_SL_Assets {
 		$is_account  = function_exists( 'is_account_page' ) && is_account_page() && is_wc_endpoint_url( 'edit-account' );
 		$is_checkout = function_exists( 'is_checkout' ) && is_checkout() && ! is_wc_endpoint_url( 'order-received' );
 
-		if ( ! $is_account && ! $is_checkout ) {
+		// Prize pages: the add-to-cart confirmation dialog (class-cart.php).
+		$is_product = function_exists( 'is_product' ) && is_product();
+
+		if ( ! $is_account && ! $is_checkout && ! $is_product ) {
 			return;
 		}
 
@@ -50,6 +54,15 @@ class Nera_SL_Assets {
 		}
 		if ( $is_checkout ) {
 			self::enqueue_checkout();
+		}
+		if ( $is_product ) {
+			wp_enqueue_script(
+				self::CART_HANDLE,
+				NERA_SL_PLUGIN_URL . 'assets/js/cart-spend-limit.js',
+				array(),
+				NERA_SL_VERSION,
+				true
+			);
 		}
 	}
 

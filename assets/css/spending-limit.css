@@ -496,3 +496,9 @@ dialog.nera-sl-dialog[open] {
 	cursor: not-allowed;
 	pointer-events: none;
 }
+
+/* Checkout status card: give it room from the payment method above it (e.g. the
+   "Part wallet, part card" row). Not applied to the empty inert container. */
+.nera-sl-checkout:not([data-state="none"]) {
+	margin-top: 1.25rem;
+}
